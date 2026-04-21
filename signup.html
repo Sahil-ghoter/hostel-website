@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hostel Signup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Hostel Signup</h1>
+        <p>Create your account</p>
+
+        <form onsubmit="return saveUser()">
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="signupUsername" placeholder="Enter username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="signupPassword" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit">Signup</button>
+        </form>
+
+        <p style="margin-top:10px;">
+            Already have an account? <a href="index.html">Login here</a>
+        </p>
+
+        <p class="footer-text">©️ NIT Kurukshetra Hostel</p>
+    </div>
+
+    <script>
+        function saveUser() {
+
+            const username = document.getElementById("signupUsername").value;
+            const password = document.getElementById("signupPassword").value;
+
+            localStorage.setItem("username", username);
+            localStorage.setItem("password", password);
+
+            alert("Signup Successful! Now login.");
+            window.location.href = "index.html";
+
+            return false; 
+        }
+    </script>
+
+</body>
+</html>
